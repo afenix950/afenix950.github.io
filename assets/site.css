@@ -33,7 +33,7 @@
   }
   body {
     font-family: "Montserrat", system-ui, "Segoe UI", Roboto, sans-serif;
-    background: var(--bg); color: var(--text); overflow-x: clip;
+    background: var(--bg); color: var(--text); overflow-x: clip; position: relative; isolation: isolate;
     padding-inline: clamp(20px, 7vw, 112px);
     -webkit-font-smoothing: antialiased;
   }
@@ -140,9 +140,8 @@
   }
   .acc { display: grid; gap: 16px; }
   .acc details {
-    background: var(--card); border: 1px solid var(--tint); border-radius: 16px; overflow: hidden;
-    transition: background-color .3s;
-    &:hover { background: color-mix(in oklab, #1a1a1a 70%, transparent); }
+    border-radius: 16px; overflow: hidden; transition: border-color .3s;
+    &:hover { border-color: color-mix(in oklab, var(--accent) 30%, transparent); }
     &::details-content { block-size: 0; overflow: clip; transition: block-size .35s var(--ease), content-visibility .35s allow-discrete; }
     &[open]::details-content { block-size: auto; }
     &[open] .chev { rotate: 180deg; }
@@ -167,9 +166,10 @@
   }
 
   /* проекты */
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 24px; }
   .proj {
-    container-type: inline-size;
+    container-type: inline-size; padding: 10px 10px 16px; border-radius: 20px;
+    transition: translate .4s var(--ease), box-shadow .4s, border-color .4s;
+    &:hover { translate: 0 -6px; box-shadow: 0 20px 40px -20px color-mix(in oklab, var(--accent) 45%, transparent); border-color: color-mix(in oklab, var(--accent) 30%, transparent); }
     .pic {
       position: relative; display: block; border-radius: 14px; margin-bottom: 12px; isolation: isolate;
       box-shadow: 0 10px 15px -3px rgb(0 0 0 / .3);
@@ -189,13 +189,98 @@
     .desc { padding: 6px 4px 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
     @container (width < 300px) { .acts .ibtn { width: 40px; height: 40px; } h3 { font-size: 18px; } }
   }
-  .more {
-    display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 36px; padding: 12px;
-    border-radius: 9999px; color: var(--muted); background: var(--card); border: 1px solid var(--tint);
-    font-size: clamp(16px, 2vw, 18px); transition: color .3s, background-color .3s, scale .3s var(--ease);
-    &:hover { color: #fff; background: var(--tint); scale: 1.03; }
-    svg { width: 24px; height: 24px; }
+
+
+  /* фон: мягкий градиент и медленно плывущие пятна света */
+  .bg {
+    position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+    background:
+      radial-gradient(1200px 700px at 10% -10%, color-mix(in oklab, var(--accent) 16%, transparent), transparent 70%),
+      radial-gradient(900px 600px at 110% 110%, color-mix(in oklab, #3b6cff 12%, transparent), transparent 70%),
+      linear-gradient(180deg, #121018, var(--bg) 60%);
+    i { position: absolute; width: 42vmax; aspect-ratio: 1; border-radius: 50%; filter: blur(80px); opacity: .22; animation: float 26s ease-in-out infinite alternate; }
+    i:nth-child(1) { background: var(--accent); top: -12vmax; left: -8vmax; }
+    i:nth-child(2) { background: #3b6cff; bottom: -16vmax; right: -10vmax; animation-duration: 32s; animation-delay: -8s; }
+    i:nth-child(3) { background: #ff4d8d; top: 40%; left: 55%; width: 26vmax; opacity: .1; animation-duration: 38s; animation-delay: -14s; }
   }
+
+  /* эффект стекла */
+  .glass {
+    background: color-mix(in oklab, #1c1c22 45%, transparent);
+    border: 1px solid color-mix(in oklab, #fff 9%, transparent);
+    backdrop-filter: blur(18px) saturate(150%); -webkit-backdrop-filter: blur(18px) saturate(150%);
+    box-shadow: inset 0 1px 0 color-mix(in oklab, #fff 8%, transparent);
+  }
+  .ibtn:hover { box-shadow: 0 0 0 1px color-mix(in oklab, var(--accent) 35%, transparent), 0 8px 24px -10px var(--accent); }
+
+  /* заголовок раздела со стрелками */
+  .head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 28px;
+    h2 { margin-bottom: 0; } }
+  .arrows { display: flex; gap: 8px; .ibtn { width: 44px; height: 44px; padding: 0; cursor: pointer; font: inherit; svg { width: 22px; height: 22px; } } }
+
+  /* лента проектов */
+  .strip {
+    display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+    padding: 8px 4px 20px; margin-inline: -4px; scrollbar-width: none; overscroll-behavior-x: contain;
+    &::-webkit-scrollbar { display: none; }
+    > * { flex: 0 0 min(300px, 82%); scroll-snap-align: start; }
+  }
+  .proj .st i { display: inline-block; width: 7px; aspect-ratio: 1; border-radius: 50%; margin-right: 7px; vertical-align: 1px;
+    &.on { background: #34c759; animation: pulse 2s ease-out infinite; }
+    &.dev { background: #ffb340; animation: pulse 2s ease-out infinite; --pc: #ffb340; } }
+  .proj.all {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 260px;
+    color: var(--muted); text-align: center;
+    svg { width: 44px; height: 44px; margin-bottom: 8px; transition: rotate .6s var(--ease), color .3s; }
+    b { color: var(--text); font-size: 18px; font-weight: 600; }
+    &:hover svg { rotate: 360deg; color: #fff; }
+  }
+
+  /* реклама проектов */
+  .promo {
+    display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; border-radius: 24px;
+    scrollbar-width: none; overscroll-behavior-x: contain;
+    &::-webkit-scrollbar { display: none; }
+  }
+  .slide {
+    position: relative; flex: 0 0 100%; scroll-snap-align: start; overflow: hidden; border-radius: 24px;
+    min-height: 320px; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: clamp(20px, 5vw, 56px);
+    padding: clamp(24px, 5vw, 56px);
+    &.s-aurel { background: linear-gradient(120deg, #3a0d17, #1a0b10 55%, #120d14); --c: #fa2d48; }
+    &.s-print { background: linear-gradient(120deg, #072638, #0b1820 55%, #0e1116); --c: #32ade6; }
+    &.s-gh { background: linear-gradient(120deg, #231642, #140f22 55%, #101014); --c: var(--accent); }
+    .glow { position: absolute; width: 60%; aspect-ratio: 1; left: -10%; top: -30%; border-radius: 50%; pointer-events: none;
+      background: radial-gradient(circle, color-mix(in oklab, var(--c) 55%, transparent), transparent 65%); filter: blur(20px);
+      animation: float 14s ease-in-out infinite alternate; }
+    .app { position: relative; width: clamp(96px, 16vw, 160px); height: auto; aspect-ratio: 1; border-radius: 24%;
+      box-shadow: 0 24px 60px -18px var(--c); animation: bob 6s ease-in-out infinite; }
+    .app.gh { display: grid; place-items: center; background: linear-gradient(135deg, #2b2b33, #15151a); color: #fff;
+      svg { width: 60%; height: 60%; } }
+    .txt { position: relative; border-radius: 20px; padding: clamp(18px, 3vw, 28px); max-width: 520px; }
+    .tag { display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; padding: 4px 10px;
+      border-radius: 99px; color: #fff; background: color-mix(in oklab, var(--c) 55%, transparent); }
+    h3 { font-size: clamp(28px, 4vw, 40px); font-weight: 600; margin: 10px 0 8px; }
+    p { color: var(--muted); line-height: 1.55; font-size: 15px; }
+    .cta { display: inline-block; margin-top: 18px; padding: 11px 20px; border-radius: 99px; font-weight: 600; font-size: 15px;
+      color: #fff; background: var(--c); box-shadow: 0 10px 30px -10px var(--c); transition: scale .3s var(--ease), filter .3s;
+      &:hover { scale: 1.05; filter: brightness(1.1); } }
+    &.now .txt > * { animation: up .7s var(--ease) both; }
+    &.now .txt > :nth-child(2) { animation-delay: .08s; }
+    &.now .txt > :nth-child(3) { animation-delay: .16s; }
+    &.now .txt > :nth-child(4) { animation-delay: .24s; }
+    @media (width < 640px) { grid-template-columns: 1fr; justify-items: start; min-height: 420px; }
+  }
+  .dots { display: flex; justify-content: center; gap: 8px; margin-top: 18px;
+    button { all: unset; cursor: pointer; width: 8px; height: 8px; border-radius: 99px; overflow: hidden;
+      background: color-mix(in oklab, #fff 18%, transparent); transition: width .4s var(--ease);
+      &:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+      &[aria-selected="true"] { width: 36px; i { display: block; height: 100%; background: #fff; animation: fill 5s linear both; } } }
+    i { display: none; }
+  }
+
+  /* появление первого экрана */
+  .in { animation: up .9s var(--ease) both; animation-delay: calc(var(--d, 0) * .12s + .1s); }
+  #nav { animation: drop .8s var(--ease) both; }
 
   /* обо мне */
   .two {
@@ -226,10 +311,17 @@
   @keyframes marquee { to { translate: -50% 0; } }
   @keyframes spin { to { --spin: 360deg; } }
   @keyframes rise { from { opacity: 0; translate: 0 32px; } }
+  @keyframes up { from { opacity: 0; translate: 0 24px; filter: blur(6px); } }
+  @keyframes drop { from { opacity: 0; translate: 0 -24px; } }
+  @keyframes float { to { translate: 6vmax 4vmax; scale: 1.15; } }
+  @keyframes bob { 50% { translate: 0 -10px; rotate: -3deg; } }
+  @keyframes fill { from { width: 0; } to { width: 100%; } }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--pc, #34c759) 70%, transparent); } 100% { box-shadow: 0 0 0 8px transparent; } }
 
   /* плавное появление блоков при прокрутке (без JavaScript) */
   @supports (animation-timeline: view()) {
-    .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+    .reveal, .strip > *, .head { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+    .strip > * { animation-timeline: view(inline); animation-range: entry 0% entry 40%; }
   }
 
   @media (prefers-reduced-motion: reduce) {

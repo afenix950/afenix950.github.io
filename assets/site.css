@@ -374,3 +374,30 @@
   .certs:has(#cf-des:checked) .cert:not([data-c="des"]),
   .certs:has(#cf-pm:checked) .cert:not([data-c="pm"]) { display: none; opacity: 0; }
 }
+
+/* правая часть баннеров */
+@layer components {
+  @media (width >= 1100px) {
+    .slide { grid-template-columns: auto minmax(0, 520px) 1fr; }
+    .slide .side { display: grid; }
+  }
+  .slide .side {
+    display: none; position: relative; justify-self: end; align-content: start; gap: 16px;
+    width: min(100%, 340px); padding: 24px 26px; border-radius: 20px;
+    b { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    ul { list-style: none; margin: 0; padding: 0; }
+    .ft { display: grid; gap: 14px; li { display: flex; align-items: center; gap: 12px; font-size: 16px; } }
+    .ft i { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 10px; color: #fff;
+      background: color-mix(in oklab, var(--c) 55%, transparent); box-shadow: 0 6px 18px -8px var(--c);
+      svg { width: 16px; height: 16px; } }
+    .pf { display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+      li { padding: 10px 12px; border-radius: 12px; font-size: 14px; text-align: center;
+        background: color-mix(in oklab, var(--c) 16%, transparent); border: 1px solid color-mix(in oklab, var(--c) 30%, transparent); } }
+  }
+  .slide.now .side li { animation: up .6s var(--ease) both; }
+  .slide.now .side li:nth-child(2) { animation-delay: .08s; }
+  .slide.now .side li:nth-child(3) { animation-delay: .16s; }
+  .slide.now .side li:nth-child(4) { animation-delay: .24s; }
+  .slide.now .side li:nth-child(5) { animation-delay: .32s; }
+  .slide.now .side li:nth-child(6) { animation-delay: .4s; }
+}

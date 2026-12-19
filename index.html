@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400..600&amp;display=swap">
-<link rel="stylesheet" href="assets/site.css?v=16">
+<link rel="stylesheet" href="assets/site.css?v=17">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"zyrvane","jobTitle":"Разработчик программ",
  "url":"https://zyrvane.github.io/","sameAs":["https://github.com/zyrvane"]}
@@ -161,6 +161,7 @@
             <p>Вся ваша музыка на компьютере, телефоне, телевизоре и в машине. Один плеер, одинаково красивый везде.</p>
             <a class="cta" href="https://zyrvane.github.io/Aurel/">Скачать бесплатно</a>
           </div>
+          <div class="side glass" aria-hidden="true"><b>Работает на</b><ul class="pf"><li>Windows</li><li>Android</li><li>iPhone</li><li>Samsung TV</li><li>Android TV</li><li>Автомагнитолы</li></ul></div>
         </div>
         <div class="slide s-print" role="group" aria-roledescription="слайд" aria-label="2 из 3">
           <div class="glow"></div>
@@ -171,6 +172,7 @@
             <p>Один принтер для всего офиса. Подключите его к одному компьютеру, и печатать смогут все в сети.</p>
             <a class="cta" href="https://github.com/zyrvane/PrintShare" target="_blank" rel="noopener">Следить на GitHub</a>
           </div>
+          <div class="side glass" aria-hidden="true"><b>Что умеет</b><ul class="ft"><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Делает USB-принтер общим</li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Печать с любого ПК в сети</li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Программа для Windows</li></ul></div>
         </div>
         <div class="slide s-gh" role="group" aria-roledescription="слайд" aria-label="3 из 3">
           <div class="glow"></div>
@@ -181,6 +183,7 @@
             <p>Исходный код, релизы и новые программы появляются на моём GitHub.</p>
             <a class="cta" href="https://github.com/zyrvane" target="_blank" rel="noopener">Открыть GitHub</a>
           </div>
+          <div class="side glass" aria-hidden="true"><b>Что там</b><ul class="ft"><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Исходный код проектов</li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Релизы и обновления</li><li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Новые программы</li></ul></div>
         </div>
       </div>
       <div class="dots" id="dots" role="tablist" aria-label="Слайды">
@@ -321,7 +324,7 @@ document.querySelectorAll('main section[id]').forEach(s => io.observe(s));
 // Эффект букв рисуется в отдельном потоке
 const cv = document.getElementById('glitch');
 if ('transferControlToOffscreen' in cv) {
-  const worker = new Worker('assets/glitch-worker.js?v=16');
+  const worker = new Worker('assets/glitch-worker.js?v=17');
   const box = cv.parentElement;
   const off = cv.transferControlToOffscreen();
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;

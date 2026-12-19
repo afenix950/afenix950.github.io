@@ -8,7 +8,5 @@
 
 Технологии: современный CSS (вложенность, слои, `@property`, `color-mix()`, контейнерные запросы, анимации по прокрутке, View Transitions), нативный аккордеон `<details name>`, эффект букв в отдельном потоке (OffscreenCanvas + Web Worker), офлайн-режим и установка как приложения (Service Worker и манифест), Speculation Rules и разметка Schema.org.
 
-Оформление сделано по шаблону DarkMinimal (лицензия MIT, файл `LICENSE-template`).
-
 **Автор:** zyrvane
 **Сделано с помощью Claude AI**

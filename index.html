@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400..600&amp;display=swap">
-<link rel="stylesheet" href="assets/site.css?v=19">
+<link rel="stylesheet" href="assets/site.css?v=20">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"zyrvane","jobTitle":"Разработчик программ",
  "url":"https://zyrvane.github.io/","sameAs":["https://github.com/zyrvane"]}
@@ -38,7 +38,6 @@
     <li><a href="#home"><span class="ind"></span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.49a1 1 0 0 1 .39-.79l8-6.22a1 1 0 0 1 1.22 0l8 6.22a1 1 0 0 1 .39.79V20zm-2-1V9.98l-7-5.45-7 5.45V19h14z"/></svg><span>Главная</span></a></li>
     <li><a href="#projects"><span class="ind"></span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 5v14h16V7h-8.41l-2-2H4zm8.41 0H21a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h7.41l2 2z"/></svg><span>Проекты</span></a></li>
     <li><a href="#about"><span class="ind"></span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 22a8 8 0 1 1 16 0h-2a6 6 0 1 0-12 0H4zm8-9c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6zm0-2c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4z"/></svg><span>Обо мне</span></a></li>
-    <li><a href="#certs"><span class="ind"></span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 15.25V22l-5-3-5 3v-6.75A7.98 7.98 0 0 1 4 9a8 8 0 1 1 13 6.25zM9 16.48v2.03l3-1.8 3 1.8v-2.03A7.99 7.99 0 0 1 12 17c-1.05 0-2.07-.2-3-.52zM12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12z"/></svg><span>Сертификаты</span></a></li>
   </ul>
 </nav>
 
@@ -193,9 +192,14 @@
       </div>
     </div>
   </section>
-  <section id="certs" class="part">
-    <div class="box">
-      <div class="head"><div><span class="kicker shiny">Обучение</span><h2>Сертификаты</h2></div></div>
+</main>
+
+<dialog id="certs" class="cdlg glass" closedby="any" aria-labelledby="certs-t">
+  <div class="dhead">
+    <div><span class="kicker shiny">Обучение</span><h2 id="certs-t">Сертификаты</h2></div>
+    <button class="dclose glass" type="button" commandfor="certs" command="close" aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="dbody">
       <div class="certs">
         <div class="chips" role="radiogroup" aria-label="Направление">
         <label class="chip glass"><input type="radio" name="cf" id="cf-all" value="all" checked>Все <small>19</small></label>
@@ -284,21 +288,30 @@
         </article>
         </div>
       </div>
-    </div>
-  </section>
-</main>
+  </div>
+</dialog>
 
 <footer>
   <div class="box">
     <div class="soc">
       <a href="https://github.com/zyrvane" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.43 2.86 8.16 6.84 9.49.5.09.69-.21.69-.48v-1.86c-2.51.46-3.16-.61-3.36-1.17-.11-.29-.6-1.18-1.03-1.41-.35-.19-.85-.65-.01-.66.79-.01 1.35.72 1.54 1.02.9 1.51 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.23-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.26 2.75 1.03a9.4 9.4 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.69 0 3.84-2.34 4.69-4.56 4.94.36.31.68.91.68 1.85v2.74c0 .26.19.58.69.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10z"/></svg></a>
       <a href="https://zyrvane.github.io/Aurel/" aria-label="Aurel"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 3v12.5a3.5 3.5 0 1 1-2-3.16V7.24L10 8.8v8.7a3.5 3.5 0 1 1-2-3.16V5.2L20 3z"/></svg></a>
+      <button class="cbtn" type="button" commandfor="certs" command="show-modal"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 15.25V22l-5-3-5 3v-6.75A7.98 7.98 0 0 1 4 9a8 8 0 1 1 13 6.25zM9 16.48v2.03l3-1.8 3 1.8v-2.03A7.99 7.99 0 0 1 12 17c-1.05 0-2.07-.2-3-.52zM12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12z"/></svg><span>Сертификаты</span></button>
     </div>
     <p>© 2026 <b>zyrvane</b> · Сделано с помощью Claude AI</p>
   </div>
 </footer>
 
 <script type="module">
+// Окно сертификатов: запасной вариант для браузеров без command/commandfor
+const dlg = document.getElementById('certs');
+if (!('command' in HTMLButtonElement.prototype)) {
+  document.querySelectorAll('[commandfor="certs"]').forEach(b => b.addEventListener('click', () =>
+    b.getAttribute('command') === 'close' ? dlg.close() : dlg.showModal()));
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+}
+if (location.hash === '#certs') dlg.showModal();
+
 // Навигация: сжимается при прокрутке и подсвечивает текущий раздел
 const nav = document.getElementById('nav');
 let raf = 0;
@@ -324,7 +337,7 @@ document.querySelectorAll('main section[id]').forEach(s => io.observe(s));
 // Эффект букв рисуется в отдельном потоке
 const cv = document.getElementById('glitch');
 if ('transferControlToOffscreen' in cv) {
-  const worker = new Worker('assets/glitch-worker.js?v=19');
+  const worker = new Worker('assets/glitch-worker.js?v=20');
   const box = cv.parentElement;
   const off = cv.transferControlToOffscreen();
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;

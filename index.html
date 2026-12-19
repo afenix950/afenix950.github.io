@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400..600&amp;display=swap">
-<link rel="stylesheet" href="assets/site.css?v=8">
+<link rel="stylesheet" href="assets/site.css?v=9">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"zyrvane","jobTitle":"Разработчик программ",
  "url":"https://zyrvane.github.io/","sameAs":["https://github.com/zyrvane"]}
@@ -227,7 +227,7 @@ document.querySelectorAll('main section[id]').forEach(s => io.observe(s));
 // Эффект букв рисуется в отдельном потоке
 const cv = document.getElementById('glitch');
 if ('transferControlToOffscreen' in cv) {
-  const worker = new Worker('assets/glitch-worker.js?v=8');
+  const worker = new Worker('assets/glitch-worker.js?v=9');
   const box = cv.parentElement;
   const off = cv.transferControlToOffscreen();
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;

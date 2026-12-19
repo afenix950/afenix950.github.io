@@ -377,10 +377,6 @@
 
 /* правая часть баннеров */
 @layer components {
-  @media (width >= 1100px) {
-    .slide { grid-template-columns: auto minmax(0, 520px) 1fr; }
-    .slide .side { display: grid; }
-  }
   .slide .side {
     display: none; position: relative; justify-self: end; align-content: start; gap: 16px;
     width: min(100%, 340px); padding: 24px 26px; border-radius: 20px;
@@ -393,6 +389,10 @@
     .pf { display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
       li { padding: 10px 12px; border-radius: 12px; font-size: 14px; text-align: center;
         background: color-mix(in oklab, var(--c) 16%, transparent); border: 1px solid color-mix(in oklab, var(--c) 30%, transparent); } }
+  }
+  @media (width >= 1100px) {
+    .slide { grid-template-columns: auto minmax(0, 520px) 1fr; }
+    .slide .side { display: grid; }
   }
   .slide.now .side li { animation: up .6s var(--ease) both; }
   .slide.now .side li:nth-child(2) { animation-delay: .08s; }

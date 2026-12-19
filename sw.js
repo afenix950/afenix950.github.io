@@ -1,7 +1,7 @@
 // Офлайн-режим сайта. Страница всегда берётся из сети, если она доступна,
 // поэтому обновления видны сразу; без сети открывается сохранённая копия.
 // Автор: zyrvane · Сделано с помощью Claude AI
-const CACHE = 'portfolio-v20';
+const CACHE = 'portfolio-v21';
 const CORE = ['/', '/assets/site.css?v=20', '/assets/glitch-worker.js?v=20', '/assets/icon.svg',
   '/assets/cover-aurel.svg', '/assets/cover-printshare.svg', '/assets/app-aurel.svg', '/assets/app-printshare.svg', '/manifest.webmanifest'];
 

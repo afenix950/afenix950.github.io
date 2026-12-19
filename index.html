@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400..600&amp;display=swap">
-<link rel="stylesheet" href="assets/site.css?v=15">
+<link rel="stylesheet" href="assets/site.css?v=16">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"zyrvane","jobTitle":"Разработчик программ",
  "url":"https://zyrvane.github.io/","sameAs":["https://github.com/zyrvane"]}
@@ -105,7 +105,7 @@
               <a class="ibtn" href="https://zyrvane.github.io/Aurel/" aria-label="Сайт Aurel" title="Сайт и загрузки"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m16 9.41-8.6 8.61-1.42-1.42L14.59 8H7V6h11v11h-2V9.41z"/></svg></a>
             </div>
           </div>
-          <p class="desc">Музыкальный плеер для Windows, Android, iPhone, Samsung TV, Android TV и автомагнитол. Обновляется сам.</p>
+          <p class="desc">Музыкальный плеер для Windows, Android, Android TV и автомагнитол. Обновляется сам. Для iPhone и Samsung TV открыт исходный код.</p>
         </article>
         <article class="proj glass">
           <a class="pic" href="https://github.com/zyrvane/PrintShare"><img src="assets/cover-printshare.svg" alt="PrintShare" width="600" height="400" loading="lazy"></a>
@@ -321,7 +321,7 @@ document.querySelectorAll('main section[id]').forEach(s => io.observe(s));
 // Эффект букв рисуется в отдельном потоке
 const cv = document.getElementById('glitch');
 if ('transferControlToOffscreen' in cv) {
-  const worker = new Worker('assets/glitch-worker.js?v=15');
+  const worker = new Worker('assets/glitch-worker.js?v=16');
   const box = cv.parentElement;
   const off = cv.transferControlToOffscreen();
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;

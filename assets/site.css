@@ -65,10 +65,10 @@
   /* навигация: сверху на ПК, снизу на телефоне */
   #nav {
     position: fixed; z-index: 100; inset-inline: 0; margin-inline: auto; width: 80%;
-    background: var(--bg); border: 1px solid transparent;
+    background: transparent; border: 1px solid transparent;
     backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
     transition: background-color .3s, border-radius .3s, border-color .3s, width .2s var(--ease);
-    &.scrolling { background: color-mix(in oklab, #141414 90%, transparent); border-color: var(--line); border-radius: 9999px; }
+    &.scrolling { background: color-mix(in oklab, #18161f 55%, transparent); box-shadow: inset 0 1px 0 color-mix(in oklab, #fff 7%, transparent); border-color: var(--line); border-radius: 9999px; }
     ul { list-style: none; display: flex; justify-content: center; gap: 48px; padding: 12px; }
     a {
       position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px;
@@ -161,8 +161,7 @@
     position: relative; width: 100%; max-width: 560px; aspect-ratio: 1; flex: 1; overflow: hidden; margin-top: 12px;
     @media (width >= 768px) { aspect-ratio: auto; height: 292px; margin-top: 36px; max-width: none; }
     canvas { width: 100%; height: 100%; }
-    &::after { content: ""; position: absolute; inset: 0; pointer-events: none;
-      background: radial-gradient(circle, transparent 60%, var(--bg) 100%); }
+    mask-image: radial-gradient(closest-side, #000 55%, transparent 100%);
   }
 
   /* проекты */

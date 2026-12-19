@@ -11,7 +11,7 @@ let word = null, wordAt = 0;
 let cv, ctx, w = 0, h = 0, cols = 0, letters = [], visible = true, still = false, last = 0, running = false;
 
 function size(W, H, dpr) {
-  w = W; h = H; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  w = W; h = H; word = null; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   cols = Math.ceil(w / CW);
   letters = Array.from({ length: cols * Math.ceil(h / CH) }, () => {

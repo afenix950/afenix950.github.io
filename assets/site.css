@@ -351,6 +351,11 @@
       box-shadow: 0 0 0 1px color-mix(in oklab, var(--accent) 55%, transparent), 0 8px 24px -12px var(--accent); }
   }
   .cgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 18px; }
+  @media (width < 640px) {
+    .cgrid { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .cert { border-radius: 14px; .cb { padding: 10px 12px 12px; gap: 4px; } h3 { font-size: 13px; } .org { font-size: 11px; } time { font-size: 12px; } }
+    .chip { padding: 6px 12px; font-size: 13px; }
+  }
   .cert {
     display: flex; flex-direction: column; overflow: hidden; border-radius: 18px;
     transition: translate .45s var(--ease), box-shadow .45s var(--ease), opacity .45s var(--ease), display .45s allow-discrete;

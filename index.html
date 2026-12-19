@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400..600&amp;display=swap">
-<link rel="stylesheet" href="assets/site.css?v=18">
+<link rel="stylesheet" href="assets/site.css?v=19">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"zyrvane","jobTitle":"Разработчик программ",
  "url":"https://zyrvane.github.io/","sameAs":["https://github.com/zyrvane"]}
@@ -161,7 +161,7 @@
             <p>Вся ваша музыка на компьютере, телефоне, телевизоре и в машине. Один плеер, одинаково красивый везде.</p>
             <a class="cta" href="https://zyrvane.github.io/Aurel/">Скачать бесплатно</a>
           </div>
-          <div class="side glass" aria-hidden="true"><b>Работает на</b><ul class="pf"><li>Windows</li><li>Android</li><li>iPhone</li><li>Samsung TV</li><li>Android TV</li><li>Автомагнитолы</li></ul></div>
+          <div class="side glass" aria-hidden="true"><b>Работает на</b><ul class="pf"><li>Windows</li><li>Android</li><li>Android TV</li><li>Автомагнитолы</li></ul></div>
         </div>
         <div class="slide s-print" role="group" aria-roledescription="слайд" aria-label="2 из 3">
           <div class="glow"></div>
@@ -324,7 +324,7 @@ document.querySelectorAll('main section[id]').forEach(s => io.observe(s));
 // Эффект букв рисуется в отдельном потоке
 const cv = document.getElementById('glitch');
 if ('transferControlToOffscreen' in cv) {
-  const worker = new Worker('assets/glitch-worker.js?v=18');
+  const worker = new Worker('assets/glitch-worker.js?v=19');
   const box = cv.parentElement;
   const off = cv.transferControlToOffscreen();
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;

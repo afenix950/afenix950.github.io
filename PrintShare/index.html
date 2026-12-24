@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b1219">
+<title>PrintShare — общий доступ к принтеру по локальной сети</title>
+<meta name="description" content="PrintShare для Windows 10/11: один USB-принтер для всего офиса. Печать с компьютеров и телефонов, RAW 9100, автонастройка, очередь. Движок на Rust, эмулятор принтера PrintSim.">
+<meta name="author" content="zyrvane">
+<meta property="og:title" content="PrintShare — общий доступ к принтеру по локальной сети">
+<meta property="og:description" content="Один принтер для всего офиса: печать с компьютеров и телефонов. Бесплатно, для Windows 10/11.">
+<meta property="og:url" content="https://zyrvane.github.io/PrintShare/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:image" content="https://zyrvane.github.io/PrintShare/img/printers.webp">
+<link rel="canonical" href="https://zyrvane.github.io/PrintShare/">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400..700&amp;display=swap">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"PrintShare","softwareVersion":"2.0.0",
+ "operatingSystem":"Windows 10, Windows 11","applicationCategory":"UtilitiesApplication",
+ "offers":{"@type":"Offer","price":"0","priceCurrency":"UZS"},
+ "downloadUrl":"https://github.com/zyrvane/PrintShare/releases",
+ "author":{"@type":"Person","name":"zyrvane","url":"https://zyrvane.github.io/"}}
+</script>
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #0b0f14; --text: #e6e9ee; --muted: #8f98a6; --line: rgba(255,255,255,.07);
+  --card: rgba(20,26,34,.72); --blue: #32ade6; --blue2: #0071a4;
+  --c: #22d3ee; --m: #ec4899; --y: #facc15; --ok: #34d399;
+  --ease: cubic-bezier(.22,1,.36,1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { font: 16px/1.6 Montserrat, system-ui, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: -20% -10% auto; height: 90vh; z-index: -1; pointer-events: none;
+  background: radial-gradient(40% 50% at 25% 30%, rgba(50,173,230,.22), transparent 70%), radial-gradient(30% 40% at 80% 20%, rgba(236,72,153,.12), transparent 70%); filter: blur(20px); }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; height: auto; }
+.wrap { width: min(1180px, 100% - 40px); margin-inline: auto; }
+
+/* top bar */
+.top { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(14px) saturate(1.4); background: rgba(11,15,20,.7); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 24px; height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+.brand img { width: 30px; height: 30px; }
+.nav { display: flex; gap: 22px; margin-left: auto; font-size: 14.5px; color: var(--muted); }
+.nav a:hover { color: var(--text); }
+.top .btn { padding: 8px 16px; font-size: 14px; }
+@media (max-width: 760px) { .nav { display: none; } .top .btn { margin-left: auto; } }
+
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 12px; font-weight: 600; transition: transform .2s var(--ease), background .2s, box-shadow .2s; }
+.btn svg { width: 18px; height: 18px; }
+.btn.main { background: linear-gradient(135deg, var(--blue), var(--blue2)); color: #fff; box-shadow: 0 10px 30px rgba(50,173,230,.3); }
+.btn.main:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(50,173,230,.42); }
+.btn.ghost { background: rgba(255,255,255,.06); border: 1px solid var(--line); }
+.btn.ghost:hover { background: rgba(255,255,255,.1); }
+
+/* hero */
+.hero { padding: 80px 0 40px; display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; }
+.tag { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--blue); background: rgba(50,173,230,.12); border: 1px solid rgba(50,173,230,.25); padding: 5px 12px; border-radius: 999px; }
+.tag i { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 10px var(--ok); }
+h1 { font-size: clamp(36px, 5.2vw, 62px); line-height: 1.08; letter-spacing: -.02em; margin: 18px 0; font-weight: 700; }
+h1 span { background: linear-gradient(90deg, var(--c), var(--blue) 40%, var(--m)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lead { font-size: 18px; color: var(--muted); max-width: 560px; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 30px 0 14px; }
+.small { font-size: 13.5px; color: var(--muted); }
+.shot { border-radius: 16px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.03); background: #15171c; }
+.hero .shot { transform: perspective(1400px) rotateY(-8deg) rotateX(3deg); transition: transform .8s var(--ease); }
+.hero .shot:hover { transform: none; }
+.cmyk { display: flex; height: 4px; border-radius: 2px; overflow: hidden; width: 120px; margin-top: 26px; }
+.cmyk i { flex: 1; } .cmyk i:nth-child(1) { background: var(--c); } .cmyk i:nth-child(2) { background: var(--m); } .cmyk i:nth-child(3) { background: var(--y); } .cmyk i:nth-child(4) { background: #e6e9ee; }
+@media (max-width: 900px) { .hero { grid-template-columns: 1fr; padding-top: 48px; } .hero .shot { transform: none; } }
+
+section { padding: 70px 0; }
+.kicker { color: var(--blue); font-weight: 600; font-size: 14px; letter-spacing: .04em; text-transform: uppercase; }
+h2 { font-size: clamp(28px, 3.4vw, 40px); line-height: 1.15; letter-spacing: -.015em; margin: 8px 0 14px; }
+.sub { color: var(--muted); max-width: 640px; }
+
+/* features */
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 36px; }
+.f { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px; transition: border-color .25s, transform .25s var(--ease); }
+.f:hover { border-color: rgba(50,173,230,.35); transform: translateY(-3px); }
+.f .ic { width: 42px; height: 42px; border-radius: 11px; display: grid; place-items: center; background: rgba(50,173,230,.12); color: var(--blue); margin-bottom: 14px; }
+.f .ic svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.f h3 { font-size: 17px; margin-bottom: 6px; }
+.f p { color: var(--muted); font-size: 14.5px; }
+
+@media (max-width: 900px) { .grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 580px) { .grid { grid-template-columns: 1fr; } }
+
+/* screens */
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 30px 0 20px; }
+.tabs button { font: inherit; font-size: 14.5px; font-weight: 600; color: var(--muted); background: rgba(255,255,255,.05); border: 1px solid var(--line); padding: 8px 16px; border-radius: 10px; cursor: pointer; }
+.tabs button[aria-selected="true"] { color: #fff; background: rgba(50,173,230,.18); border-color: rgba(50,173,230,.4); }
+.screen { display: none; grid-template-columns: 1fr 300px; gap: 28px; align-items: center; }
+.screen.on { display: grid; animation: fade .5s var(--ease); }
+.screen p { color: var(--muted); }
+.screen h3 { font-size: 20px; margin-bottom: 8px; }
+.screen.tall { grid-template-columns: 300px 1fr; }
+.screen.tall .shot { max-width: 300px; }
+@keyframes fade { from { opacity: 0; transform: translateY(8px); } }
+@media (max-width: 900px) { .screen, .screen.tall { grid-template-columns: 1fr; } }
+
+/* how */
+.steps { counter-reset: s; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 34px; }
+.step { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px 22px 22px 72px; }
+.step::before { counter-increment: s; content: counter(s); position: absolute; left: 22px; top: 22px; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-weight: 700; background: linear-gradient(135deg, var(--blue), var(--blue2)); }
+.step h3 { font-size: 16.5px; margin-bottom: 4px; }
+.step p { color: var(--muted); font-size: 14.5px; }
+
+/* printsim */
+.sim { display: grid; grid-template-columns: 1fr 1.25fr; gap: 40px; align-items: center; background: linear-gradient(120deg, rgba(245,185,66,.08), rgba(20,26,34,.6) 60%); border: 1px solid var(--line); border-radius: 22px; padding: 40px; }
+.sim ul { list-style: none; margin: 18px 0 24px; display: grid; gap: 8px; }
+.sim li { padding-left: 26px; position: relative; color: #cfd4dc; font-size: 15px; }
+.sim li::before { content: ""; position: absolute; left: 0; top: 8px; width: 12px; height: 12px; border-radius: 4px; background: #f5b942; box-shadow: 0 0 10px rgba(245,185,66,.5); }
+.sim .kicker { color: #f5b942; }
+@media (max-width: 900px) { .sim { grid-template-columns: 1fr; padding: 24px; } }
+
+/* download */
+.dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 30px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+.card .name { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 18px; }
+.card .name img, .card .name .sq { width: 40px; height: 40px; border-radius: 10px; }
+.card .name .sq { display: grid; place-items: center; background: #2a2108; color: #f5b942; font-size: 18px; }
+.card p { color: var(--muted); font-size: 14.5px; flex: 1; }
+.card .btn { align-self: flex-start; margin-top: 6px; }
+.req { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px; }
+.req span { font-size: 13.5px; color: #c4cad3; background: rgba(255,255,255,.05); border: 1px solid var(--line); padding: 6px 12px; border-radius: 999px; }
+
+/* faq */
+.faq { margin-top: 28px; display: grid; gap: 10px; max-width: 860px; }
+details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 4px 20px; }
+summary { cursor: pointer; padding: 14px 0; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+summary::after { content: "+"; color: var(--blue); font-size: 22px; line-height: 1; transition: transform .25s; }
+details[open] summary::after { transform: rotate(45deg); }
+details p { color: var(--muted); padding-bottom: 16px; font-size: 15px; }
+code { font-family: Consolas, "Cascadia Mono", monospace; font-size: .92em; background: rgba(255,255,255,.07); padding: 1px 6px; border-radius: 5px; }
+
+footer { border-top: 1px solid var(--line); margin-top: 40px; padding: 30px 0 40px; color: var(--muted); font-size: 14px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 30px; justify-content: space-between; }
+footer b { color: var(--text); }
+footer a:hover { color: var(--text); }
+
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="img/icon.svg" alt="" width="30" height="30">PrintShare</a>
+    <nav class="nav"><a href="#features">Возможности</a><a href="#screens">Интерфейс</a><a href="#how">Как начать</a><a href="#printsim">PrintSim</a><a href="#faq">Вопросы</a></nav>
+    <a class="btn main" href="#download">Скачать</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <span class="tag"><i></i>Версия 2.0 · движок на Rust</span>
+      <h1>Один принтер <span>для всего офиса</span></h1>
+      <p class="lead">Подключите принтер к одному компьютеру — и печатать смогут все в локальной сети: другие ПК, ноутбуки и телефоны. Без сетевого принтера и без дополнительного «железа».</p>
+      <div class="cta">
+        <a class="btn main" href="https://github.com/zyrvane/PrintShare/releases" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>Скачать для Windows</a>
+        <a class="btn ghost" href="https://github.com/zyrvane/PrintShare" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.43 2.86 8.16 6.84 9.49.5.09.69-.21.69-.48v-1.86c-2.51.46-3.16-.61-3.36-1.17-.11-.29-.6-1.18-1.03-1.41-.35-.19-.85-.65-.01-.66.79-.01 1.35.72 1.54 1.02.9 1.51 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.23-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.26 2.75 1.03a9.4 9.4 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.69 0 3.84-2.34 4.69-4.56 4.94.36.31.68.91.68 1.85v2.74c0 .26.19.58.69.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10z"/></svg>Исходный код</a>
+      </div>
+      <p class="small">Бесплатно · Windows 10/11 x64 · открытый код (MIT)</p>
+      <div class="cmyk" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="shot"><img src="img/printers.webp" alt="Главный экран PrintShare: принтеры с переключателями общего доступа, RAW-порта и веб-печати" width="1360" height="860"></div>
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <span class="kicker">Возможности</span>
+      <h2>Всё для общей печати в одной программе</h2>
+      <p class="sub">Каждый способ включается одним переключателем на карточке принтера. Брандмауэр и сеть программа настраивает сама.</p>
+      <div class="grid">
+        <div class="f reveal"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div><h3>Общий доступ Windows</h3><p>Принтер становится доступен по пути <code>\\ИМЯ-ПК\Принтер</code>, как в обычной сети Windows.</p></div>
+        <div class="f reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 12h16M4 6h16M4 18h10"/></svg></div><h3>RAW-порт 9100</h3><p>Компьютер работает как сетевой принтер: подключение по IP без пароля Windows и без ошибок <code>0x0000011b</code> и <code>0x00000709</code>. Подходит и для Linux/macOS.</p></div>
+        <div class="f reveal"><div class="ic"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div><h3>Печать с телефона</h3><p>Страница в браузере по QR-коду: выбрать принтер, файл — и «Печать». PDF, фото, текст, Word и Excel. Можно защитить PIN-кодом.</p></div>
+        <div class="f reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.2 4.6L19 9l-3.5 3.4.8 4.9L12 15l-4.3 2.3.8-4.9L5 9l4.8-1.4z"/></svg></div><h3>Автонастройка</h3><p>Два режима: «этот ПК раздаёт принтер» и «этот ПК печатает на чужой». Сеть, службы, брандмауэр и подключение — одной кнопкой.</p></div>
+        <div class="f reveal"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></div><h3>Находит соседей</h3><p>Компьютеры с PrintShare сами видят друг друга в сети. Принтер соседа подключается в один клик, нужный драйвер ставится автоматически.</p></div>
+        <div class="f reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></div><h3>Очередь и журнал</h3><p>Задания всех пользователей: пауза, отмена, очистка. В журнале видно, кто, с какого IP и что печатал.</p></div>
+        <div class="f reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7z"/></svg></div><h3>Драйверы</h3><p>Установка драйвера из файла .INF, список устройств без драйвера, подсказка, где скачать драйвер производителя.</p></div>
+        <div class="f reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4"/><circle cx="12" cy="12" r="4"/></svg></div><h3>Запуск вместе с Windows</h3><p>Программа стартует в трее при входе в систему, без окон и запросов UAC. Печать работает, даже когда окно закрыто.</p></div>
+        <div class="f reveal"><div class="ic"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div><h3>Движок на Rust</h3><p>Печать, порты и очереди работают в отдельном быстром процессе на Rust. Если что-то пойдёт не так, программа сама его перезапустит.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="screens">
+    <div class="wrap">
+      <span class="kicker">Интерфейс</span>
+      <h2>Понятно с первого запуска</h2>
+      <div class="tabs" role="tablist">
+        <button role="tab" aria-selected="true" data-tab="0">Принтеры</button>
+        <button role="tab" aria-selected="false" data-tab="1">Автонастройка</button>
+        <button role="tab" aria-selected="false" data-tab="2">Драйверы</button>
+        <button role="tab" aria-selected="false" data-tab="3">С телефона</button>
+      </div>
+      <div class="screen on"><div class="shot"><img src="img/printers.webp" alt="Экран «Принтеры»" width="1360" height="860" loading="lazy"></div><div><h3>Принтеры</h3><p>Каждый принтер — карточка с тремя переключателями: общий доступ Windows, RAW-порт и веб-печать. Справа — имя и адрес компьютера, QR-код для телефона и последние задания.</p></div></div>
+      <div class="screen"><div class="shot"><img src="img/setup.webp" alt="Экран «Автонастройка»" width="1360" height="860" loading="lazy"></div><div><h3>Автонастройка</h3><p>Выберите роль компьютера — программа сама сделает сеть частной, запустит службы, откроет брандмауэр, поставит драйверы и включит общий доступ. Каждый шаг виден с результатом.</p></div></div>
+      <div class="screen"><div class="shot"><img src="img/drivers.webp" alt="Экран «Драйверы»" width="1360" height="860" loading="lazy"></div><div><h3>Драйверы</h3><p>Видно, каким устройствам не хватает драйвера, и что уже установлено. Драйвер ставится из файла .INF без ручной возни в «Диспетчере устройств».</p></div></div>
+      <div class="screen tall"><div class="shot"><img src="img/phone.webp" alt="Страница печати с телефона" width="390" height="1090" loading="lazy"></div><div><h3>Печать с телефона</h3><p>Отсканируйте QR-код с экрана PrintShare — откроется страница печати. Ничего устанавливать на телефон не нужно: выберите принтер, файл, число копий и нажмите «Печать».</p></div></div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <span class="kicker">Как начать</span>
+      <h2>Три шага до общей печати</h2>
+      <div class="steps">
+        <div class="step reveal"><h3>Установите на ПК с принтером</h3><p>Принтер должен печатать на этом компьютере локально. Запустите <code>PrintShare-Setup-2.0.0.exe</code>.</p></div>
+        <div class="step reveal"><h3>Нажмите «Автонастройка»</h3><p>Режим «Этот компьютер раздаёт принтер» — программа всё включит сама.</p></div>
+        <div class="step reveal"><h3>Подключите остальных</h3><p>На других ПК — PrintShare в режиме «печатает на чужой», на телефонах — QR-код. Или добавьте принтер по IP, порт 9100.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="printsim">
+    <div class="wrap sim reveal">
+      <div>
+        <span class="kicker">В комплекте</span>
+        <h2>PrintSim — эмулятор принтера</h2>
+        <p class="sub">Проверяйте печать без настоящего устройства. PrintSim создаёт в Windows принтер «PrintSim Virtual Printer» на встроенном драйвере Microsoft, а окно выглядит как сам принтер.</p>
+        <ul>
+          <li>Экран, индикаторы и кнопки «Питание / Отмена / Тест / Крышка»</li>
+          <li>Сбои: замятие, открытая крышка, нет бумаги, нет тонера</li>
+          <li>Медленная печать и медленный приём — для проверки очереди</li>
+          <li>Все отпечатки сохраняются, PDF и текст видны прямо в окне</li>
+        </ul>
+        <a class="btn ghost" href="https://github.com/zyrvane/PrintShare/releases" target="_blank" rel="noopener">Скачать PrintSim</a>
+      </div>
+      <div class="shot"><img src="img/printsim.webp" alt="PrintSim: панель принтера и список отпечатков с предпросмотром" width="1240" height="800" loading="lazy"></div>
+    </div>
+  </section>
+
+  <section id="download">
+    <div class="wrap">
+      <span class="kicker">Загрузка</span>
+      <h2>Скачать бесплатно</h2>
+      <div class="dl">
+        <div class="card reveal"><div class="name"><img src="img/icon.svg" alt="">PrintShare 2.0.0</div><p>Общий доступ к принтерам. Ставится на компьютер с принтером и на компьютеры, которые будут на него печатать.</p><a class="btn main" href="https://github.com/zyrvane/PrintShare/releases" target="_blank" rel="noopener">PrintShare-Setup-2.0.0.exe</a></div>
+        <div class="card reveal"><div class="name"><span class="sq">▤</span>PrintSim 1.1.0</div><p>Эмулятор принтера: виртуальный принтер Windows и панель устройства со сбоями и предпросмотром.</p><a class="btn ghost" href="https://github.com/zyrvane/PrintShare/releases" target="_blank" rel="noopener">PrintSim-Setup-1.1.0.exe</a></div>
+        <div class="card reveal"><div class="name"><span class="sq" style="background:#0d2a2e;color:#22d3ee">⌁</span>Arduino-сервер</div><p>Для старых принтеров с LPT: Arduino Uno + ENC28J60 превращаются в сетевой принт-сервер на порту 9100.</p><a class="btn ghost" href="https://github.com/zyrvane/PrintShare/tree/main/arduino/lpt_print_server" target="_blank" rel="noopener">Схема и скетч</a></div>
+      </div>
+      <div class="req"><span>Windows 10 / 11, 64 бита</span><span>Права администратора для настройки</span><span>Локальная сеть (Wi-Fi или кабель)</span><span>Без интернета</span></div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <span class="kicker">Вопросы</span>
+      <h2>Частые вопросы</h2>
+      <div class="faq">
+        <details name="faq"><summary>Нужен ли сетевой принтер?</summary><p>Нет. Подойдёт любой принтер, подключённый к компьютеру по USB. PrintShare делает этот компьютер сервером печати.</p></details>
+        <details name="faq"><summary>Ошибка 0x0000011b или 0x00000709 при подключении</summary><p>Это защита службы печати Windows. Включите RAW-порт на карточке принтера и подключайтесь по IP — эти ошибки там не возникают. Или включите «Совместимость общего доступа» в настройках на обоих компьютерах.</p></details>
+        <details name="faq"><summary>Нужен ли драйвер на других компьютерах?</summary><p>Для RAW-порта и общего доступа — да, драйвер той же модели. PrintShare подскажет модель и поставит драйвер, если он есть. Для печати с телефона драйвер не нужен.</p></details>
+        <details name="faq"><summary>Компьютер с принтером должен быть включён?</summary><p>Да, печать идёт через него. Программа запускается вместе с Windows и работает в трее, так что достаточно, чтобы компьютер был включён.</p></details>
+        <details name="faq"><summary>Это безопасно?</summary><p>По умолчанию принимаются подключения только из локальной сети, правила брандмауэра создаются только для частных сетей. Веб-печать можно закрыть PIN-кодом. Исходный код открыт на GitHub.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>PrintShare</b> · автор <b>zyrvane</b> · Сделано с помощью Claude AI</div>
+    <div><a href="https://zyrvane.github.io/">Все проекты</a> · <a href="https://github.com/zyrvane/PrintShare" target="_blank" rel="noopener">GitHub</a> · лицензия MIT</div>
+  </div>
+</footer>
+
+<script>
+  const tabs = document.querySelectorAll('[data-tab]');
+  const screens = document.querySelectorAll('.screen');
+  tabs.forEach((t) => t.addEventListener('click', () => {
+    tabs.forEach((x) => x.setAttribute('aria-selected', x === t));
+    screens.forEach((s, i) => s.classList.toggle('on', i === +t.dataset.tab));
+  }));
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+</script>
+</body>
+</html>

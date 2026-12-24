@@ -301,31 +301,6 @@
       b { display: block; font-weight: 600; } }
   }
 
-
-  /* окно сертификатов */
-  .cbtn { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 10px; border-radius: 999px; border: 1px solid var(--line);
-    background: rgb(255 255 255 / .04); color: inherit; font: inherit; font-size: 14px; cursor: pointer; transition: color .3s, background .3s, border-color .3s;
-    svg { width: 20px !important; height: 20px !important; }
-    &:hover { color: var(--text); background: rgb(255 255 255 / .09); border-color: rgb(255 255 255 / .2); } }
-  .cdlg { width: min(1100px, calc(100% - 32px)); max-height: min(88dvh, 900px); margin: auto; padding: 0; border-radius: 24px;
-    border: 1px solid rgb(255 255 255 / .12); color: var(--text); background: rgb(18 18 24 / .78); overflow: hidden;
-    display: none; flex-direction: column; opacity: 0; scale: .96; translate: 0 16px;
-    transition: opacity .35s, scale .35s cubic-bezier(.2,.8,.2,1), translate .35s cubic-bezier(.2,.8,.2,1), display .35s allow-discrete, overlay .35s allow-discrete;
-    &[open] { display: flex; opacity: 1; scale: 1; translate: 0 0;
-      @starting-style { opacity: 0; scale: .96; translate: 0 16px; } }
-    &::backdrop { background: rgb(0 0 0 / 0); backdrop-filter: blur(0); transition: background .35s, backdrop-filter .35s, display .35s allow-discrete, overlay .35s allow-discrete; }
-    &[open]::backdrop { background: rgb(0 0 0 / .55); backdrop-filter: blur(6px);
-      @starting-style { background: rgb(0 0 0 / 0); backdrop-filter: blur(0); } }
-    .dhead { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 24px clamp(18px, 3vw, 32px) 12px;
-      h2 { font-size: clamp(26px, 4vw, 40px); margin: 0; } }
-    .dclose { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line);
-      color: var(--muted); cursor: pointer; transition: color .3s, rotate .3s; svg { width: 18px; height: 18px; }
-      &:hover { color: var(--text); rotate: 90deg; } }
-    .dbody { overflow: auto; overscroll-behavior: contain; padding: 4px clamp(18px, 3vw, 32px) 28px; }
-  }
-  html:has(.cdlg[open]) { overflow: hidden; }
-  @media (width < 640px) { .cdlg { width: 100%; max-height: 92dvh; margin: auto 0 0; border-radius: 22px 22px 0 0; } }
-
   /* подвал */
   footer {
     padding-block: 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; line-height: 1.7;
@@ -361,45 +336,6 @@
     @view-transition { navigation: none; }
   }
 }
-
-/* сертификаты */
-@layer components {
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
-  .chip {
-    position: relative; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 99px;
-    font-size: 14px; color: var(--muted); cursor: pointer; transition: color .3s, background .3s, box-shadow .3s, scale .3s var(--ease);
-    input { position: absolute; inset: 0; opacity: 0; cursor: pointer; margin: 0; }
-    small { font-size: 12px; padding: 1px 7px; border-radius: 99px; background: color-mix(in oklab, #fff 10%, transparent); }
-    &:hover { color: var(--text); scale: 1.04; }
-    &:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
-    &:has(:checked) { color: #fff; background: color-mix(in oklab, var(--accent) 38%, transparent);
-      box-shadow: 0 0 0 1px color-mix(in oklab, var(--accent) 55%, transparent), 0 8px 24px -12px var(--accent); }
-  }
-  .cgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 18px; }
-  @media (width < 640px) {
-    .cgrid { grid-template-columns: 1fr 1fr; gap: 12px; }
-    .cgrid .cert { border-radius: 14px; .cb { padding: 10px 12px 12px; gap: 4px; } h3 { font-size: 13px; } .org { font-size: 11px; } time { font-size: 12px; } }
-    .chip { padding: 6px 12px; font-size: 13px; }
-  }
-  .cert {
-    display: flex; flex-direction: column; overflow: hidden; border-radius: 18px;
-    transition: translate .45s var(--ease), box-shadow .45s var(--ease), opacity .45s var(--ease), display .45s allow-discrete;
-    @starting-style { opacity: 0; translate: 0 14px; }
-    .pic { display: block; aspect-ratio: 4 / 3; overflow: hidden; background: #fff; }
-    img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: scale .6s var(--ease); }
-    .cb { padding: 14px 16px 16px; display: grid; gap: 6px; }
-    .org { font-size: 12px; color: var(--accent); font-weight: 600; letter-spacing: .02em; }
-    h3 { font-size: 15px; font-weight: 600; line-height: 1.35; }
-    time { font-size: 13px; color: var(--muted); }
-    &:hover { translate: 0 -6px; box-shadow: 0 20px 40px -20px var(--accent); img { scale: 1.06; } }
-  }
-  .certs:has(#cf-sec:checked) .cert:not([data-c="sec"]),
-  .certs:has(#cf-net:checked) .cert:not([data-c="net"]),
-  .certs:has(#cf-dev:checked) .cert:not([data-c="dev"]),
-  .certs:has(#cf-des:checked) .cert:not([data-c="des"]),
-  .certs:has(#cf-pm:checked) .cert:not([data-c="pm"]) { display: none; opacity: 0; }
-}
-
 /* правая часть баннеров */
 @layer components {
   .slide .side {
